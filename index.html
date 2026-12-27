@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <title>Desde aquel mayo | Para Luz</title>
+  <meta name="description" content="Para Luz. Lo que empezó en aquel mayo y todo lo que nos falta escribir juntos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+
+<body class="locked">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="ytPlayerHost" aria-hidden="true"></div>
+
+  <!-- ===================== INTRO ===================== -->
+  <section id="intro" class="intro" aria-label="Bienvenida">
+    <div class="intro-orb" aria-hidden="true">
+      <span class="holo-ring"></span>
+      <span class="holo-ring ring-slow"></span>
+    </div>
+    <p class="eyebrow">Dedicado a Luz</p>
+    <h1 class="intro-title">Desde aquel <em>mayo</em></h1>
+    <p class="intro-sub">Lo que nació sin fecha y todo lo que nos falta escribir</p>
+
+    <div class="intro-music">
+      <p class="intro-music-label">Elige con qué canción entrar o déjalo al azar</p>
+      <div class="intro-tracks" id="introTracks" role="radiogroup" aria-label="Canción de entrada">
+        <button type="button" class="intro-track active" data-pick="random">Aleatorio</button>
+        <button type="button" class="intro-track" data-pick="0">Pero Te Conocí</button>
+        <button type="button" class="intro-track" data-pick="1">Ojitos bellos</button>
+        <button type="button" class="intro-track" data-pick="2">Te Voy a Amar</button>
+      </div>
+    </div>
+
+    <button id="introBtn" class="btn btn-holo" type="button">Entrar a nuestra historia</button>
+    <p class="intro-hint">Sube el volumen, puedes cambiar de canción en cualquier momento</p>
+  </section>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="brand">Desde aquel <em>mayo</em></a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#historia">Historia</a>
+      <a href="#signos">Signos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#cartas">Cartas</a>
+      <a href="#poemas">Poemas</a>
+      <a href="#musica">Música</a>
+      <a href="#juegos">Juegos</a>
+      <a href="#pregunta" class="nav-accent">La pregunta</a>
+    </nav>
+  </header>
+
+  <nav class="mobile-nav" aria-label="Secciones rápidas">
+    <a href="#historia">Historia</a>
+    <a href="#signos">Signos</a>
+    <a href="#galeria">Galería</a>
+    <a href="#cartas">Cartas</a>
+    <a href="#poemas">Poemas</a>
+    <a href="#musica">Música</a>
+    <a href="#juegos">Juegos</a>
+    <a href="#pregunta" class="nav-accent">La pregunta</a>
+  </nav>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Para ti, Luz</p>
+        <h1 class="display">Hay historias que empiezan <em class="holo-text">sin fecha</em></h1>
+        <p class="lead">
+          Nos conocimos en aquel mayo de 2026 sin anotar el día exacto, pero sí guardé todo lo que pasó después: con el
+          tiempo me fui enamorando de ti. Hice este espacio para contártelo y preguntarte algo muy especial cuando te
+          vea.
+        </p>
+        <div class="hero-actions">
+          <a href="#historia" class="btn btn-light">Comenzar la historia</a>
+          <button id="heroPlayBtn" class="btn btn-ghost" type="button">
+            <span class="ico" data-icon="play"></span><span class="lbl">Escuchar nuestras canciones</span>
+          </button>
+        </div>
+
+        <p class="live-date">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveDateText">Actualizando fecha de hoy</span>
+        </p>
+
+        <dl class="stats">
+          <div class="stat">
+            <dt id="statDays">0</dt>
+            <dd id="statDaysLabel">días desde mayo de 2026</dd>
+          </div>
+          <div class="stat">
+            <dt>Piscis y Tauro</dt>
+            <dd>agua y tierra</dd>
+          </div>
+          <div class="stat">
+            <dt id="statBirthday">0</dt>
+            <dd id="statBirthdayLabel">días para tu cumpleaños</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal">
+        <figure class="arch holo-border" id="heroArch">
+          <img id="heroImg" src="" alt="Luz con traje típico" decoding="async" fetchpriority="high" />
+          <span class="arch-sheen" aria-hidden="true"></span>
+        </figure>
+        <button class="now-chip glass" id="chipPlayBtn" type="button" aria-label="Reproducir o pausar nuestra canción">
+          <span class="eq" id="chipEq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong id="chipTitle">Pero Te Conocí</strong><small id="chipArtist">Reik</small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== CITA ===================== -->
+    <section class="quote reveal">
+      <blockquote>
+        <p>Es poco decir que eres mi <em class="holo-text">luz</em>, mi cielo, mi otra mitad.</p>
+        <cite>Axel, Te Voy a Amar</cite>
+      </blockquote>
+    </section>
+
+    <!-- ===================== HISTORIA ===================== -->
+    <section id="historia" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Nuestra historia</p>
+        <h2 class="title">La historia que <em>se va a escribir</em></h2>
+        <p class="sub">Hoy solo tenemos una foto juntos, porque los mejores capítulos apenas van a comenzar.</p>
+      </header>
+
+      <div class="story-layout">
+        <figure class="together-card holo-border reveal">
+          <div class="together-img-wrap">
+            <img id="togetherImg" src="" alt="Luz y Dany juntos" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="together-caption">
+            <span class="eyebrow">Nuestro primer recuerdo juntos</span>
+            <h3>Tú y yo</h3>
+            <p>La única foto que tenemos juntos hasta hoy, y el punto de partida de todas las que nos faltan por
+              tomarnos.</p>
+          </figcaption>
+        </figure>
+
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== SIGNOS ===================== -->
+    <section id="signos" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Escrito en las estrellas</p>
+        <h2 class="title">Agua <em>y</em> tierra</h2>
+        <p class="sub">Dos signos distintos que se complementan con calma.</p>
+      </header>
+
+      <div class="zodiac-grid">
+        <article class="zodiac reveal">
+          <div class="projector">
+            <span class="holo-ring"></span>
+            <span class="holo-ring ring-slow"></span>
+            <svg class="glyph" viewBox="0 0 100 100" aria-label="Símbolo de Piscis">
+              <defs>
+                <linearGradient id="gPisces" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#9be7ff" />
+                  <stop offset="50%" stop-color="#c9a7ff" />
+                  <stop offset="100%" stop-color="#ffb3d9" />
+                </linearGradient>
+              </defs>
+              <path d="M30 16 C50 36 50 64 30 84" />
+              <path d="M70 16 C50 36 50 64 70 84" />
+              <path d="M28 50 H72" />
+            </svg>
+            <span class="scan" aria-hidden="true"></span>
+            <span class="beam" aria-hidden="true"></span>
+          </div>
+          <svg class="constellation" viewBox="0 0 260 150" aria-hidden="true">
+            <polyline points="32,48 56,34 74,48 58,64 32,48" />
+            <polyline points="74,48 102,74 134,118 176,104 206,82 226,56 212,40 194,54 206,82" />
+            <g>
+              <circle cx="32" cy="48" r="3" />
+              <circle cx="56" cy="34" r="2.4" />
+              <circle cx="74" cy="48" r="2.8" />
+              <circle cx="58" cy="64" r="2.2" />
+              <circle cx="102" cy="74" r="2.4" />
+              <circle cx="134" cy="118" r="3.4" />
+              <circle cx="176" cy="104" r="2.4" />
+              <circle cx="206" cy="82" r="2.8" />
+              <circle cx="226" cy="56" r="3.1" />
+              <circle cx="212" cy="40" r="2.2" />
+              <circle cx="194" cy="54" r="2.4" />
+            </g>
+          </svg>
+          <p class="zodiac-meta">Piscis, elemento agua</p>
+          <h3>Luz</h3>
+          <p class="zodiac-date">17 de marzo de 2005</p>
+          <p class="zodiac-desc">Sensible, noble e intuitiva. Miras el mundo con ternura y haces que lo cotidiano se
+            sienta especial.</p>
+        </article>
+
+        <article class="zodiac reveal">
+          <div class="projector">
+            <span class="holo-ring"></span>
+            <span class="holo-ring ring-slow"></span>
+            <svg class="glyph" viewBox="0 0 100 100" aria-label="Símbolo de Tauro">
+              <path d="M20 18 C28 40 72 40 80 18" />
+              <circle cx="50" cy="62" r="20" />
+            </svg>
+            <span class="scan" aria-hidden="true"></span>
+            <span class="beam" aria-hidden="true"></span>
+          </div>
+          <svg class="constellation" viewBox="0 0 260 150" aria-hidden="true">
+            <polyline points="42,36 96,68 134,84 166,76 218,46" />
+            <polyline points="58,92 104,96 134,84 154,116 198,132" />
+            <g>
+              <circle cx="42" cy="36" r="3" />
+              <circle cx="96" cy="68" r="2.4" />
+              <circle cx="134" cy="84" r="3.6" />
+              <circle cx="166" cy="76" r="2.4" />
+              <circle cx="218" cy="46" r="3" />
+              <circle cx="58" cy="92" r="2.2" />
+              <circle cx="104" cy="96" r="2.2" />
+              <circle cx="154" cy="116" r="2.4" />
+              <circle cx="198" cy="132" r="2.2" />
+            </g>
+          </svg>
+          <p class="zodiac-meta">Tauro, elemento tierra</p>
+          <h3>Dany</h3>
+          <p class="zodiac-date">9 de mayo de 2001</p>
+          <p class="zodiac-desc">Leal, paciente y constante. Cuando elijo querer, lo hago con calma y con el compromiso
+            de cuidar lo que construimos.</p>
+        </article>
+      </div>
+
+      <p class="zodiac-union reveal">
+        El agua da vida y dulzura a la tierra; la tierra le da calma y un lugar seguro donde fluir. Así quiero que sea
+        lo nuestro: tranquilo, sincero y hecho para durar.
+      </p>
+    </section>
+
+    <!-- ===================== GALERÍA ===================== -->
+    <section id="galeria" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Momentos de Luz</p>
+        <h2 class="title">Tu forma de <em>iluminar</em> todo</h2>
+        <p class="sub">Toca cualquier foto para verla como historia.</p>
+      </header>
+      <div class="masonry" id="gallery"></div>
+    </section>
+
+    <!-- ===================== CARTAS ===================== -->
+    <section id="cartas" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Cartas</p>
+        <h2 class="title">Palabras que <em>te debía</em></h2>
+        <p class="sub">Abre cada sobre cuando quieras.</p>
+      </header>
+      <div class="letters" id="letters"></div>
+    </section>
+
+    <!-- ===================== POEMAS ===================== -->
+    <section id="poemas" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Poemas</p>
+        <h2 class="title">Versos <em>para ti</em></h2>
+      </header>
+      <div class="poems" id="poems"></div>
+    </section>
+
+    <!-- ===================== MÚSICA ===================== -->
+    <section id="musica" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Nuestras canciones</p>
+        <h2 class="title">Tres canciones que <em>hablan de ti</em></h2>
+        <p class="sub">Elige cuál escuchar o activa el modo aleatorio para que fluyan solas.</p>
+      </header>
+
+      <div class="playlist reveal" id="playlist" aria-label="Lista de canciones"></div>
+
+      <div class="player-card glass reveal">
+        <div class="player-cover">
+          <div class="vinyl" id="vinylDisc" aria-hidden="true">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">
+              <span id="vinylArtist">Reik</span>
+              <strong>Para Luz</strong>
+            </div>
+          </div>
+        </div>
+        <div class="player-body">
+          <p class="player-label">
+            <svg class="sp-logo" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor"
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.43-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.21c3.81-.87 7.08-.5 9.71 1.11.3.18.39.56.22.85zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 0 1-.45-1.49c3.63-1.1 8.15-.57 11.23 1.33.37.22.48.71.26 1.07zm.1-2.83C14.69 8.95 9.38 8.78 6.3 9.71a.94.94 0 1 1-.55-1.79c3.53-1.07 9.4-.87 13.12 1.34a.94.94 0 0 1-.96 1.61z" />
+            </svg>
+            <span id="playerMoment">Sonando ahora</span>
+          </p>
+          <h3 id="playerTitle">Pero Te Conocí</h3>
+          <p class="player-artist" id="playerArtist">Reik</p>
+
+          <div class="progress" id="seekBar"><span id="progressFill"></span></div>
+          <div class="times"><span id="curTime">0:00</span><span id="durTime">3:50</span></div>
+
+          <div class="controls">
+            <button id="shuffleBtn" class="ctrl active" type="button" aria-label="Modo aleatorio" title="Modo aleatorio">
+              <span class="ico" data-icon="shuffle"></span>
+            </button>
+            <button id="prevBtn" class="ctrl" type="button" aria-label="Canción anterior" title="Canción anterior">
+              <span class="ico" data-icon="replay"></span>
+            </button>
+            <button id="playBtn" class="ctrl ctrl-main" type="button" aria-label="Reproducir o pausar">
+              <span class="ico" data-icon="play"></span>
+            </button>
+            <button id="nextBtn" class="ctrl" type="button" aria-label="Siguiente canción" title="Siguiente canción">
+              <span class="ico" data-icon="next"></span>
+            </button>
+            <button id="muteBtn" class="ctrl" type="button" aria-label="Silenciar" title="Silenciar">
+              <span class="ico" data-icon="vol"></span>
+            </button>
+          </div>
+          <p class="status" id="ytStatus">Toca reproducir o elige una canción de arriba</p>
+
+          <div class="ext-links">
+            <a id="spotifyLink" href="https://open.spotify.com/search/Pero%20Te%20Conoci%20Reik" target="_blank"
+              rel="noopener noreferrer">Abrir en Spotify</a>
+            <a id="youtubeLink" href="https://www.youtube.com/watch?v=rcRX1ma5Zh4" target="_blank"
+              rel="noopener noreferrer">Ver en YouTube</a>
+          </div>
+        </div>
+        <div class="lyrics" id="playerLyrics"></div>
+      </div>
+    </section>
+
+    <!-- ===================== JUEGOS ===================== -->
+    <section id="juegos" class="section">
+      <header class="section-head reveal">
+        <p class="eyebrow">Un momento para jugar</p>
+        <h2 class="title">Antes de <em>la pregunta</em></h2>
+        <p class="sub">Gira la ruleta o rota entre los tres juegos preparados para ti.</p>
+        <div class="games-bar">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-game="wheel" type="button" role="tab">Ruleta giratoria</button>
+            <button class="tab" data-game="memory" type="button" role="tab">Cartas giratorias</button>
+            <button class="tab" data-game="scratch" type="button" role="tab">Raspa y descubre</button>
+          </div>
+          <button id="nextGameBtn" class="btn-mini btn-rotate-game" type="button">Cambiar juego</button>
+        </div>
+      </header>
+
+      <!-- JUEGO 1: RULETA HOLOGRÁFICA ROTATIVA -->
+      <div class="game glass active reveal" id="gameWheel">
+        <div class="wheel-layout">
+          <div class="wheel-wrap">
+            <span class="wheel-pointer" aria-hidden="true"></span>
+            <canvas id="wheelCanvas" width="340" height="340" aria-label="Ruleta de momentos"></canvas>
+            <button id="wheelCenterBtn" class="wheel-center" type="button" aria-label="Girar ruleta">Girar</button>
+          </div>
+
+          <div class="wheel-side">
+            <p class="eyebrow" id="wheelTag">Gira para descubrir</p>
+            <h3 class="wheel-title" id="wheelResultTitle">Lo que nos espera cuando nos veamos</h3>
+            <p class="wheel-desc" id="wheelResultText">
+              Toca el botón para hacer girar la ruleta holográfica y descubrir una promesa para nuestro próximo
+              encuentro.
+            </p>
+            <div class="wheel-actions">
+              <button id="spinWheelBtn" class="btn btn-holo" type="button">Girar la ruleta</button>
+              <a href="#pregunta" class="btn btn-ghost">Ir a la pregunta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUEGO 2: MEMORAMA DE CARTAS GIRATORIAS 3D -->
+      <div class="game glass" id="gameMemory">
+        <div class="game-hud">
+          <span>Parejas <strong id="memPairs">0 de 6</strong></span>
+          <span>Intentos <strong id="memMoves">0</strong></span>
+          <button id="memRestart" class="btn-mini" type="button">Rotar nuevas fotos</button>
+        </div>
+        <div class="memory" id="memoryGrid"></div>
+        <div class="game-win hidden" id="memWin">
+          <p>Completaste todas las parejas. Ya puedes bajar a la pregunta.</p>
+          <a href="#pregunta" class="btn btn-holo">Ir a la pregunta</a>
+        </div>
+      </div>
+
+      <!-- JUEGO 3: RASPA Y DESCUBRE -->
+      <div class="game glass" id="gameScratch">
+        <div class="game-hud">
+          <span>Raspa con tu dedo para descubrir el mensaje</span>
+          <button id="scratchReset" class="btn-mini" type="button">Reiniciar</button>
+        </div>
+        <div class="scratch" id="scratchBox">
+          <div class="scratch-msg">
+            <p class="eyebrow">Mensaje oculto</p>
+            <p class="scratch-text">Cuando te vea, tengo algo muy importante que preguntarte.</p>
+            <a href="#pregunta" class="btn btn-holo">Ver la pregunta</a>
+          </div>
+          <canvas id="scratchCanvas" aria-label="Zona para raspar"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PREGUNTA ===================== -->
+    <section id="pregunta" class="section">
+      <div class="proposal glass reveal">
+        <p class="eyebrow">El último capítulo, por ahora</p>
+        <div class="heart-stage">
+          <canvas id="heartCanvas" width="320" height="260"></canvas>
+          <span class="heart-base" aria-hidden="true"></span>
+        </div>
+
+        <!-- Paso 1: Cubierta interactiva (al presionar aparece la pregunta) -->
+        <div class="question-gate" id="questionGate">
+          <h2 class="gate-heading">Tengo algo muy importante que preguntarte</h2>
+          <p class="proposal-lead">
+            Guardé aquí las palabras que nacieron desde aquel mayo para decírtelas de corazón. Cuando estés lista, presiona el botón.
+          </p>
+          <button id="revealQuestionBtn" class="btn btn-holo btn-lg" type="button">
+            Descubrir la pregunta
+          </button>
+        </div>
+
+        <!-- Paso 2: La pregunta (aparece al presionar el botón) -->
+        <div class="question-stage hidden" id="questionStage">
+          <p class="proposal-lead">
+            Desde aquel mayo me fui enamorando de ti sin darme cuenta. Ya nos tratamos con amor, y siento que llegó el momento de decírtelo de frente, para que nuestra historia siga fluyendo hacia adelante.
+          </p>
+          <h2 class="proposal-q">Luz, ¿quieres ser mi <em class="holo-text">novia</em>?</h2>
+
+          <div class="answers" id="answers">
+            <button id="btnYes" class="btn btn-holo btn-lg" type="button">Sí, quiero</button>
+            <button id="btnNo" class="btn btn-ghost" type="button">No</button>
+          </div>
+          <p class="tease" id="tease"></p>
+        </div>
+
+        <!-- Paso 3: Celebración y envío a WhatsApp -->
+        <div class="celebrate hidden" id="celebrate">
+          <div class="keepsake holo-border">
+            <div class="keepsake-top">
+              <span class="eyebrow">Desde este instante</span>
+              <span class="keepsake-date" id="yesDateLabel">Capítulo uno</span>
+            </div>
+
+            <div class="keepsake-duo">
+              <img id="keepsakeImg" src="" alt="Luz y Dany" decoding="async" />
+              <div class="keepsake-names">
+                <strong>Luz y Dany</strong>
+                <span id="yesElapsedLabel">Piscis y Tauro, nuestra historia comienza hoy</span>
+              </div>
+            </div>
+
+            <h3>Acabas de hacerme inmensamente feliz, Luz</h3>
+            <p class="keepsake-copy">
+              Lo que empezó en aquel mayo sin fecha hoy toma el nombre más bonito. Gracias por tu ternura, por iluminar
+              mis días y por elegirme para caminar juntos. Cuando te vea quiero abrazarte fuerte y empezar a escribir
+              todo lo que nos espera.
+            </p>
+
+            <div class="composer">
+              <p class="note-label">Elige una frase o escribe con tus palabras lo que quieras decirme:</p>
+              <div class="phrase-chips" id="phraseChips">
+                <button type="button" class="phrase-chip"
+                  data-phrase="Yo también quiero escribir esta historia contigo.">Yo también quiero escribir esta
+                  historia contigo</button>
+                <button type="button" class="phrase-chip" data-phrase="Me encantó cada detalle de la página.">Me encantó
+                  cada detalle de la página</button>
+                <button type="button" class="phrase-chip"
+                  data-phrase="Cuando nos veamos te doy un abrazo enorme.">Cuando nos veamos te doy un abrazo
+                  enorme</button>
+              </div>
+
+              <textarea id="note" rows="3" placeholder="Escribe aquí tus palabras para Dany..."></textarea>
+
+              <div class="wa-preview">
+                <span class="wa-preview-label">Vista previa de tu mensaje</span>
+                <p id="waPreviewText">Dany, vi la página que hiciste para mí y mi respuesta es sí. Quiero ser tu novia.
+                </p>
+              </div>
+
+              <button id="sendWa" class="btn btn-wa btn-lg" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor"
+                    d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 0 1-1.5-5.22c0-5.42 4.41-9.83 9.84-9.83a9.77 9.77 0 0 1 6.95 2.88 9.77 9.77 0 0 1 2.88 6.96c0 5.42-4.41 9.83-9.84 9.83z" />
+                </svg>
+                Enviar mi respuesta al WhatsApp de Dany
+              </button>
+              <button id="replayQuestionBtn" class="replay-question" type="button">Volver a ver la pregunta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="brand">Desde aquel <em>mayo</em></p>
+    <p>Hecho por Dany para Luz, con la ilusión de todo lo que nos falta vivir.</p>
+  </footer>
+
+  <!-- Mini reproductor flotante -->
+  <aside class="dock glass" id="dock" aria-label="Reproductor">
+    <span class="dock-disc" id="dockDisc" aria-hidden="true"></span>
+    <span class="dock-meta"><strong id="dockTitle">Pero Te Conocí</strong><small id="dockArtist">Reik</small></span>
+    <span class="eq" id="dockEq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <button id="dockPlay" class="ctrl ctrl-main" type="button" aria-label="Reproducir o pausar"><span class="ico"
+        data-icon="play"></span></button>
+    <button id="dockNext" class="ctrl dock-next" type="button" aria-label="Siguiente canción" title="Cambiar canción"><span
+        class="ico" data-icon="next"></span></button>
+  </aside>
+
+  <!-- Visor de historias estilo Instagram -->
+  <div class="stories hidden" id="stories" role="dialog" aria-modal="true" aria-label="Historias">
+    <div class="stories-frame">
+      <img id="storyBgImg" class="story-bg-blur" src="" alt="" aria-hidden="true" />
+      <div class="story-bars" id="storyBars"></div>
+      <div class="story-top">
+        <img id="storyAvatar" src="" alt="Luz" />
+        <span>Momentos de Luz</span>
+        <button id="storyClose" class="story-close" type="button" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <img id="storyImg" class="story-img" src="" alt="" />
+      <div class="story-caption">
+        <h3 id="storyTitle"></h3>
+        <p id="storyText"></p>
+      </div>
+      <button class="story-zone zone-prev" id="zonePrev" type="button" aria-label="Anterior"></button>
+      <button class="story-zone zone-next" id="zoneNext" type="button" aria-label="Siguiente"></button>
+    </div>
+  </div>
+
+  <!-- Carta abierta -->
+  <div class="modal hidden" id="letterModal" role="dialog" aria-modal="true" aria-label="Carta">
+    <article class="paper">
+      <button class="modal-close" id="letterClose" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <p class="eyebrow" id="letterTag"></p>
+      <h2 id="letterTitle"></h2>
+      <div class="paper-body" id="letterBody"></div>
+      <p class="signature">Con todo mi cariño, Dany</p>
+    </article>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="app.js?v=10"></script>
+  <script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+
+</html>
